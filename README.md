@@ -55,9 +55,17 @@ The PINN-learned surface tracks the exact analytical ground truth perfectly, mai
 ![Pricing Surface Comparison](plots/pricing_surface_comparison.png)
 ![Error Heatmap](plots/error_heatmap.png)
 
-### 3. Automated Greek Extraction (Delta Portfolio Hedge)
-By enabling gradient tracking on input spaces, the network outputs the exact asset **Delta** ($\frac{\partial V}{\partial S}$) via backpropagation paths without requiring extra training cycles.
+### 3. Automated Greeks Extraction (Risk Management Suite)
+By enabling gradient tracking on input spaces, the network outputs the exact partial derivatives of the pricing surface via backpropagation paths—**completely free of extra training cycles**.
+
+* **Delta ($\Delta = \frac{\partial V}{\partial S}$):** Represents the replication hedge weight. Tracks the analytical normal CDF curve perfectly, scaling smoothly from 0 (out-of-the-money) to 1.0 (deeply in-the-money).
 ![Option Delta](plots/greek_delta.png)
+
+* **Gamma ($\Gamma = \frac{\partial^2 V}{\partial S^2}$):** Measures the acceleration of Delta (hedge stability). The network successfully maps a smooth, continuous second-order bell curve centered directly over the strike price ($K=100$), proving the efficacy of `Tanh` activations.
+![Option Gamma](plots/greek_gamma.png)
+
+* **Theta ($\Theta = \frac{\partial V}{\partial t}$):** Captures daily time decay. It reveals a violent negative decay profile spiking right at the strike price at mid-lifetime ($t=0.5$), matching continuous-time financial theory.
+![Option Theta](plots/greek_theta.png)
 
 ---
 
